@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oralle Odontologia</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #18384a;
+      background: #fff;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5ecee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: -1px;
+    }
+    .logo span { color: #63aaa8; }
+    .menu { display: flex; align-items: center; gap: 28px; }
+    .menu a { font-size: 15px; }
+    .menu a:hover { color: #2c7f7d; }
+
+    .button {
+      border: 0;
+      border-radius: 6px;
+      background: #18384a;
+      color: #fff;
+      padding: 13px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .button:hover { background: #2c7f7d; }
+
+    .hero {
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(238,248,248,.98) 38%, rgba(238,248,248,.2)),
+        url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85") center right / cover;
+    }
+    .hero-content { max-width: 530px; }
+    .tag {
+      color: #2c7f7d;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.05;
+      margin: 18px 0;
+    }
+    .hero p {
+      color: #5d7079;
+      line-height: 1.7;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    section { padding: 80px 0; }
+    .section-title {
+      margin-bottom: 34px;
+      text-align: center;
+    }
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin: 10px 0 0;
+    }
+    .services { background: #f6f9f8; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #dde7e7;
+      border-radius: 8px;
+      padding: 30px;
+    }
+    .card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #e5f3f2;
+      color: #2c7f7d;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 10px; }
+    .card p { color: #687881; line-height: 1.6; margin: 0; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .about img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .about h2 {
+      font-size: 40px;
+      margin: 10px 0 18px;
+      line-height: 1.1;
+    }
+    .about p {
+      color: #687881;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .contact {
+      background: #18384a;
+      color: #fff;
+      text-align: center;
+      padding: 55px 20px;
+    }
+    .contact h2 { font-size: 34px; margin: 0 0 10px; }
+    .contact p { color: #d3e0e4; margin: 0 0 24px; }
+    .contact .button { background: #fff; color: #18384a; }
+
+    footer {
+      background: #102d3d;
+      color: #c7d5da;
+      padding: 24px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(10, 35, 48, .7);
+      place-items: center;
+      padding: 20px;
+    }
+    .modal.open { display: grid; }
+    .modal-box {
+      width: min(440px, 100%);
+      background: #fff;
+      border-radius: 8px;
+      padding: 28px;
+      position: relative;
+    }
+    .modal-box h2 { margin: 0 0 18px; }
+    .close {
+      position: absolute;
+      right: 14px;
+      top: 8px;
+      border: 0;
+      background: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    form { display: grid; gap: 12px; }
+    input, select {
+      width: 100%;
+      border: 1px solid #dce6e7;
+      border-radius: 5px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .menu-toggle { display: none; font-size: 24px; border: 0; background: none; }
+
+    @media (max-width: 700px) {
+      .container { width: calc(100% - 32px); }
+      .menu-toggle { display: block; }
+      .menu {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 76px;
+        background: #fff;
+        border-bottom: 1px solid #e5ecee;
+        padding: 20px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .menu.open { display: flex; }
+      .hero {
+        min-height: 520px;
+        background:
+          linear-gradient(90deg, rgba(238,248,248,.96), rgba(238,248,248,.72)),
+          url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85") center right / cover;
+      }
+      .cards, .about { grid-template-columns: 1fr; }
+      .about img { height: 300px; }
+      section { padding: 60px 0; }
+      .about h2 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#">Oralle<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu">☰</button>
+      <div class="menu">
+        <a href="#inicio">Início</a>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#clinica">A clínica</a>
+        <a href="#contato">Contato</a>
+        <button class="button open-modal" type="button">Agendar consulta</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="tag">Odontologia humanizada</div>
+          <h1>Seu sorriso, nossa prioridade.</h1>
+          <p>Atendimento cuidadoso, tratamentos modernos e uma equipe pronta para cuidar de você.</p>
+          <button class="button open-modal" type="button">Agende sua avaliação</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="services" id="tratamentos">
+      <div class="container">
+        <div class="section-title">
+          <div class="tag">Tratamentos</div>
+          <h2>Cuidado completo para seu sorriso</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">+</div>
+            <h3>Clínica geral</h3>
+            <p>Limpeza, prevenção, restaurações e acompanhamento da saúde bucal.</p>
+          </article>
+          <article class="card">
+            <div class="icon">A</div>
+            <h3>Ortodontia</h3>
+            <p>Aparelhos modernos para alinhar os dentes e melhorar sua mordida.</p>
+          </article>
+          <article class="card">
+            <div class="icon">★</div>
+            <h3>Estética dental</h3>
+            <p>Clareamento, lentes e facetas para deixar seu sorriso mais harmonioso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinica">
+      <div class="container about">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85" alt="Consultório odontológico moderno">
+        <div>
+          <div class="tag">Nossa clínica</div>
+          <h2>Atendimento próximo e profissional</h2>
+          <p>A Oralle combina uma equipe qualificada, equipamentos modernos e um ambiente tranquilo para oferecer o melhor cuidado para você e sua família.</p>
+          <button class="button open-modal" type="button">Conheça a clínica</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact" id="contato">
+      <h2>Vamos cuidar do seu sorriso?</h2>
+      <p>Agende uma avaliação pelo formulário ou ligue para (11) 4000-0000.</p>
+      <button class="button open-modal" type="button">Agendar agora</button>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Oralle Odontologia · Rua das Flores, 248 · Centro
+  </footer>
+
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="close" type="button" aria-label="Fechar">×</button>
+      <h2 id="modal-title">Agende sua consulta</h2>
+      <form id="appointment-form">
+        <input type="text" name="nome" required placeholder="Seu nome">
+        <input type="tel" name="telefone" required placeholder="Seu telefone">
+        <select name="tratamento" required>
+          <option value="">Selecione o tratamento</option>
+          <option>Clínica geral</option>
+          <option>Ortodontia</option>
+          <option>Estética dental</option>
+        </select>
+        <button class="button" type="submit">Solicitar agendamento</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const menu = document.querySelector(".menu");
+    const modal = document.querySelector(".modal");
+    const closeButton = document.querySelector(".close");
+
+    menuToggle.addEventListener("click", () => menu.classList.toggle("open"));
+    document.querySelectorAll(".menu a").forEach(link => {
+      link.addEventListener("click", () => menu.classList.remove("open"));
+    });
+
+    document.querySelectorAll(".open-modal").forEach(button => {
+      button.addEventListener("click", () => modal.classList.add("open"));
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    closeButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    document.getElementById("appointment-form").addEventListener("submit", event => {
+      event.preventDefault();
+      alert("Solicitação enviada! Entraremos em contato em breve.");
+      event.target.reset();
+      closeModal();
+    });
+  </script>
+</body>
+</html>
